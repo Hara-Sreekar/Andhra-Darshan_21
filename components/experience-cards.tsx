@@ -6,7 +6,7 @@ import { useRef, useEffect, useState } from "react";
 
 const experiences = [
   {
-    title: "AR Experience",
+    title: "360° Experience",
     description:
       "Point your camera at the world and watch Andhra Pradesh's heritage come alive. Upload AR content, explore interactive overlays, and discover hidden stories behind every monument.",
     image: "/images/ar-experience.jpg",

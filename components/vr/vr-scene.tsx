@@ -14,6 +14,7 @@ import {
 
 interface VRSceneProps {
   environment: {
+    id: string;
     name: string;
     image: string;
     description: string;
@@ -101,42 +102,54 @@ export function VRScene({ environment }: VRSceneProps) {
         role="application"
         aria-label="360 degree VR panoramic viewer"
       >
-        <div
-          className="absolute inset-[-20%] transition-transform duration-100 ease-out"
-          style={{
-            transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg) scale(1.3)`,
-          }}
-        >
-          <Image
-            src={environment.image || "/placeholder.svg"}
-            alt={`360 view of ${environment.name}`}
-            fill
-            className="object-cover"
+        {environment.id === "tirumala" ? (
+          <iframe
+            src="/unity/WebBuild_Tirupati/index.html"
+            className="absolute inset-0 h-full w-full border-0"
+            allowFullScreen
+            loading="lazy"
+            title="Tirumala VR Experience"
           />
-        </div>
-
-        {/* VR overlay UI */}
-        <div className="absolute inset-0 pointer-events-none">
-          {/* Crosshair */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div className="h-6 w-6 rounded-full border border-foreground/20" />
-            <div className="absolute top-1/2 left-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
+        ) : (
+          <div
+            className="absolute inset-[-20%] transition-transform duration-100 ease-out"
+            style={{
+              transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg) scale(1.3)`,
+            }}
+          >
+            <Image
+              src={environment.image || "/placeholder.svg"}
+              alt={`360 view of ${environment.name}`}
+              fill
+              className="object-cover"
+            />
           </div>
+        )}
 
-          {/* Corner brackets */}
-          <div className="absolute top-4 left-4 h-8 w-8 border-t-2 border-l-2 border-primary/40 rounded-tl" />
-          <div className="absolute top-4 right-4 h-8 w-8 border-t-2 border-r-2 border-primary/40 rounded-tr" />
-          <div className="absolute bottom-4 left-4 h-8 w-8 border-b-2 border-l-2 border-primary/40 rounded-bl" />
-          <div className="absolute bottom-4 right-4 h-8 w-8 border-b-2 border-r-2 border-primary/40 rounded-br" />
+        {/* VR overlay UI - Only show for non-Unity environments */}
+        {environment.id !== "tirumala" && (
+          <div className="absolute inset-0 pointer-events-none">
+            {/* Crosshair */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div className="h-6 w-6 rounded-full border border-foreground/20" />
+              <div className="absolute top-1/2 left-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
+            </div>
 
-          {/* Location label */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-background/80 border border-border px-4 py-2 backdrop-blur-sm">
-            <Eye className="h-3 w-3 text-primary" />
-            <span className="text-xs font-medium text-foreground">
-              {environment.name}
-            </span>
+            {/* Corner brackets */}
+            <div className="absolute top-4 left-4 h-8 w-8 border-t-2 border-l-2 border-primary/40 rounded-tl" />
+            <div className="absolute top-4 right-4 h-8 w-8 border-t-2 border-r-2 border-primary/40 rounded-tr" />
+            <div className="absolute bottom-4 left-4 h-8 w-8 border-b-2 border-l-2 border-primary/40 rounded-bl" />
+            <div className="absolute bottom-4 right-4 h-8 w-8 border-b-2 border-r-2 border-primary/40 rounded-br" />
+
+            {/* Location label */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-background/80 border border-border px-4 py-2 backdrop-blur-sm">
+              <Eye className="h-3 w-3 text-primary" />
+              <span className="text-xs font-medium text-foreground">
+                {environment.name}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Controls bar */}

@@ -72,7 +72,7 @@ export default function ARPage() {
           </div>
 
           <h1 className="mb-4 text-4xl font-bold text-foreground md:text-6xl font-serif text-balance">
-            AR Experience
+            360° Experience
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
             Upload your AR video content and experience Andhra Pradesh heritage

@@ -49,7 +49,7 @@ export function Navbar() {
             href="/ar"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           >
-            AR Experience
+            360° Experience
           </Link>
           <Link
             href="/vr"
